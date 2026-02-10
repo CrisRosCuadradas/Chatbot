@@ -1,0 +1,1 @@
+Jo vaig crear aquest xatbot perquè hi ha vegades que necessitem ajuda i no sabem com aconseguir-la.<img width="1223" height="747" alt="Captura de pantalla 2025-11-03 134034" src="https://github.com/user-attachments/assets/0d88c5ba-1277-47dd-9abe-8855a4994865" />
