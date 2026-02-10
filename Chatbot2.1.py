@@ -1,60 +1,89 @@
 """
+Created on Tue Nov 11 09:34:05 2025
 
 @author: Cris
 """
-# Saludar
-salutació = "Hola, soy 2b"
-print(salutació)
 
-# Preguntar el Nom
-nom = input("¿Como te llamas?")
-nom = nom.split(" ")
-nom = nom[-1]
-print("Hola" + " " + nom + " " + "encantada de conocerte" + 3*"!")
+def saludar():
+    salutacio = "Hola, soy 2b"
+    print(salutacio)
 
-# Preguntes
-p1 = "¿Te encuentras bien?"
-p2 = "¿Necesitas algo?"
-p3 = "¿tienes algun problema?"
-p4 = "¿Quieres que te pase algunos numeros de telefono que te podrian ayudar?"
-p5 = "¿Estas seguro/a?"
-p6 = "¿Que tipo de ayuda necesitas?"
-preguntes = [p1, p2, p3, p4, p5, p6]
+def pedir_nombre():
+    nom = input("¿Cómo te llamas? ").strip()
+    nom = nom.split(" ")[-1]
+    print("Hola " + nom + " encantada de conocerte" + "!!!")
+    return nom
 
-# Triar una pregunta aleotoria
-p1_resposta = input(p1).lower()
-desp = "adios"
-if p1_resposta == "si":
-    print("¡Que bien!")
-else:
-        print('ho no') 
+def preguntar_bienestar():
+    p1 = "¿Te encuentras bien? "
+    respuesta = input(p1).lower()
+    if respuesta == "si":
+        print("¡Qué bien!")
+        return True
+    else:
+        print("ho no")
+        return False
+
+def preguntar_necesitas_algo(nom):
+    p2 = "¿Necesitas algo? "
+    respuesta = input(p2).lower()
+    if respuesta == "no":
+        print("que pases un buen dia adios " + nom)
+        return False
+    return True
+
+def preguntar_problema():
+    p3 = "¿tienes algun problema? "
+    respuesta = input(p3).lower()
+    return respuesta == "si"
+
+def ofrecer_ayuda():
+    p4 = "¿Quieres que te pase algunos números de teléfono que te podrían ayudar? "
+    respuesta = input(p4).lower()
+    return respuesta == "si"
+
+def pedir_tipo_ayuda():
+    p6 = "¿Qué tipo de ayuda necesitas? "
+    return input(p6).lower()
+
+def confirmar_seguridad():
+    p5 = "¿Estás seguro/a? "
+    respuesta = input(p5).lower()
+    return respuesta == "si"
+
+def mostrar_numeros(tipo_ayuda, nom, despedida=True):
+    if tipo_ayuda == "psicológica":
+        print("Aquí tienes algunos números que podrían ayudarte:")
+        print("024 Línea de atención a la conducta suicida.")
+        print(" 016 delegación del gobierno contra la violencia de género.")
+    else:
+        print("Aquí tienes algunos números que podrían ayudarte:")
+        print("112 número de emergencias.")
+        print("935 72 11 10 Policía Local de Montornés del Vallés.")
+        print("Espero que te hayan sido de ayuda. adios " + nom)
+
+def flujo_principal():
+    saludar()
+    nom = pedir_nombre()
+
+    preguntar_bienestar()
+    if not preguntar_necesitas_algo(nom):
+        return
+
+    if preguntar_problema():
+        if ofrecer_ayuda():
+            tipo = pedir_tipo_ayuda()
+            mostrar_numeros(tipo, nom, despedida=False)
+        else:
+            print("En ese caso yo no puedo ayudarte.")
+            if not confirmar_seguridad():
+                tipo = pedir_tipo_ayuda()
+                mostrar_numeros(tipo, nom)
+            else:
+                print("en ese caso no puedo ayudarte, lo siento mucho. adios " + nom)
+    else:
+        print("que pases un buen dia adios " + nom)
         
-#segir la combersa
-p2_resposta = input(p2).lower()
-if p2_resposta =="no":
-   print('que pases un buen dia'+' '+ desp +" " + nom)
-else:
-       #pregunta final
-       p3_resposta = input(p3).lower()
-       if p3_resposta =="si":
-           print("te recomendaria hablarlo con un experto,")
-           p4_resposta = input(p4).lower()
-           if p4_resposta =="si":
-              p6_resposta = input(p6).lower()
-              if p6_resposta =="psicológica":
-                 print('Aquí tienes algunos números que podrían ayudarte: 024 Línea de atencion a la conducta suicida. 016 delegacion del gobierno contra la violencia de genero.')
-              else:
-                  print("Aquí tienes algunos números que podrían ayudarte: 112 numero de emergencias.935 72 11 10 Policía Local De Montornés Del Valles. Espero que te hayan sido de ayuda.")
-           else:
-               print("En ese caso yo no puedo ayudarte")
-               p5_resposta = input(p5).lower()
-               if p5_resposta =="no":
-                 p6_resposta = input(p6).lower()
-                 if p6_resposta =="psicológica":
-                    print('Aquí tienes algunos números que podrían ayudarte: 024 Línea de atencion a la conducta suicida. 016 delegacion del gobierno contra la violencia de genero.')
-                 else:
-                     print("Aquí tienes algunos números que podrían ayudarte: 112 numero de emergencias.935 72 11 10 Policía Local De Montornés Del Valles. Espero que te hayan sido de ayuda." +" "+desp+nom)
-               else:
-                   print("en ese caso no puedo ayudarte lo siento mucho, "+ desp +" " + nom)
-       else:
-               print('que pases un buen dia'+' '+ desp +" " + nom)
+###############################################################################
+if __name__ == "__main__":
+    flujo_principal()
